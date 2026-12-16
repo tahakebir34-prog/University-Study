@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="University Hub - مساحة منظمة للدروس والملخصات والموارد الجامعية">
+  <title>University Hub | بوابتك الجامعية</title>
+  <style>
+    :root {
+      --navy: #172b4d;
+      --blue: #315b96;
+      --sky: #eaf1fb;
+      --bg: #f6f8fc;
+      --white: #ffffff;
+      --text: #243247;
+      --muted: #718096;
+      --line: #e6ebf2;
+      --green: #2e806b;
+      --shadow: 0 12px 35px rgba(28, 48, 78, .07);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Tahoma, Arial, sans-serif; line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 36px)); margin: auto; }
+    header {
+      background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 800; font-size: 19px; }
+    .brand-mark {
+      width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px;
+      background: var(--navy); color: white; font-size: 21px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: #526176; font-size: 14px; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    .hero { padding: 65px 0 42px; }
+    .hero-panel {
+      overflow: hidden; position: relative; border-radius: 26px; padding: 52px;
+      color: white; background: linear-gradient(115deg, #172b4d, #315b96);
+      box-shadow: var(--shadow);
+    }
+    .hero-panel:after {
+      content: "✦"; position: absolute; left: 8%; top: -55px; font-size: 250px;
+      color: rgba(255,255,255,.055); transform: rotate(18deg); pointer-events: none;
+    }
+    .eyebrow { color: #c8d9f2; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+    h1 { margin: 0 0 14px; font-size: clamp(29px, 4vw, 43px); line-height: 1.35; max-width: 650px; }
+    .hero p { color: #e0e9f7; max-width: 600px; margin: 0 0 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 11px; padding: 11px 18px; cursor: pointer; font-weight: 700; transition: .2s; }
+    .btn-light { background: white; color: var(--navy); }
+    .btn-light:hover { transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: white; border: 1px solid rgba(255,255,255,.45); }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .section { padding: 28px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .section-head h2 { margin: 0; color: var(--navy); font-size: 23px; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .search-wrap { position: relative; width: min(360px, 100%); }
+    .search-wrap input {
+      width: 100%; border: 1px solid var(--line); outline: none; border-radius: 12px;
+      background: white; padding: 12px 42px 12px 14px; color: var(--text);
+    }
+    .search-wrap input:focus { border-color: #9db5d8; box-shadow: 0 0 0 3px #eaf1fb; }
+    .search-icon { position: absolute; right: 14px; top: 9px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card {
+      background: white; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 21px; box-shadow: 0 5px 18px rgba(28,48,78,.025); transition: .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card-icon {
+      width: 47px; height: 47px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--sky); font-size: 23px; margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 5px; color: var(--navy); font-size: 17px; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0 0 15px; }
+    .card-link { color: var(--blue); font-weight: 700; font-size: 13px; }
+    .resources { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .resource {
+      display: flex; align-items: center; gap: 14px; padding: 16px; background: white;
+      border: 1px solid var(--line); border-radius: 15px;
+    }
+    .file-icon { width: 43px; height: 43px; border-radius: 12px; display: grid; place-items: center; background: #f0f4fa; font-size: 21px; flex: 0 0 auto; }
+    .resource h3 { margin: 0; font-size: 14px; color: var(--navy); }
+    .resource p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .resource .download { margin-right: auto; color: var(--blue); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .notice {
+      display: flex; gap: 13px; align-items: flex-start; background: #eef5f2;
+      border: 1px solid #dcebe5; border-radius: 15px; padding: 17px 19px; color: #315f53;
+    }
+    .notice strong { display: block; margin-bottom: 3px; }
+    .notice p { margin: 0; font-size: 13px; }
+    footer { margin-top: 45px; background: #172b4d; color: #dce6f4; padding: 30px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
+    footer p { margin: 4px 0 0; color: #b9c8dc; font-size: 12px; }
+    .empty { display: none; text-align: center; padding: 25px; color: var(--muted); grid-column: 1/-1; }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-panel { padding: 38px 28px; }
+      .nav-links { gap: 14px; }
+    }
+    @media (max-width: 600px) {
+      .nav { min-height: 64px; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; right: 0; left: 0; background: white;
+        border-bottom: 1px solid var(--line); padding: 15px 22px; flex-direction: column; align-items: stretch;
+      }
+      .nav-links.open { display: flex; }
+      .hero { padding-top: 28px; }
+      .hero-panel { padding: 32px 22px; border-radius: 20px; }
+      .section-head { align-items: stretch; flex-direction: column; }
+      .grid, .resources { grid-template-columns: 1fr; }
+      .resource { gap: 10px; }
+      .resource .download { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">⌂</span><span>University Hub</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#departments">التخصصات</a>
+        <a href="#resources">الموارد</a>
+        <a href="#about">حول الموقع</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="eyebrow">مساحتك الجامعية في مكان واحد</div>
+          <h1>تعلّم، نظّم دراستك، وحقق أهدافك الجامعية.</h1>
+          <p>منصة بسيطة تساعدك على الوصول إلى المواد الدراسية والملخصات والملفات الجامعية بسهولة.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#departments">استكشف التخصصات <span>←</span></a>
+            <a class="btn btn-outline" href="#resources">تصفح الموارد</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="departments">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>التخصصات والمواد</h2>
+            <p>اختر المجال للوصول إلى مواده وموارده.</p>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="searchInput" type="search" placeholder="ابحث عن تخصص أو مادة..." aria-label="البحث">
+          </div>
+        </div>
+        <div class="grid" id="departmentGrid">
+          <article class="card searchable" data-search="علوم الطبيعة والحياة بيولوجيا بيولوجي">
+            <div class="card-icon">🧬</div>
+            <h3>علوم الطبيعة والحياة</h3>
+            <p>دروس وملخصات في علوم الحياة والبيولوجيا.</p>
+            <a class="card-link" href="#resources">عرض الموارد ←</a>
+          </article>
+          <article class="card searchable" data-search="الإعلام الآلي informatique computer science">
+            <div class="card-icon">💻</div>
+            <h3>الإعلام الآلي</h3>
+            <p>مفاهيم البرمجة والخوارزميات وقواعد البيانات.</p>
+            <a class="card-link" href="#resources">عرض الموارد ←</a>
+          </article>
+          <article class="card searchable" data-search="العلوم الاقتصادية تسيير تجارة اقتصاد">
+            <div class="card-icon">📊</div>
+            <h3>العلوم الاقتصادية</h3>
+            <p>موارد في الاقتصاد والتسيير والمحاسبة.</p>
+            <a class="card-link" href="#resources">عرض الموارد ←</a>
+          </article>
+          <article class="card searchable" data-search="العلوم والتكنولوجيا فيزياء كيمياء رياضيات">
+            <div class="card-icon">⚗️</div>
+            <h3>العلوم والتكنولوجيا</h3>
+            <p>ملفات في الرياضيات والفيزياء والكيمياء.</p>
+            <a class="card-link" href="#resources">عرض الموارد ←</a>
+          </article>
+          <article class="card searchable" data-search="الحقوق قانون">
+            <div class="card-icon">⚖️</div>
+            <h3>الحقوق</h3>
+            <p>محاضرات ومراجع في مختلف فروع القانون.</p>
+            <a class="card-link" href="#resources">عرض الموارد ←</a>
+          </article>
+          <article class="card searchable" data-search="الآداب اللغات أدب لغة">
+            <div class="card-icon">📚</div>
+            <h3>الآداب واللغات</h3>
+            <p>دروس وموارد لتطوير مهارات اللغة والأدب.</p>
+            <a class="card-link" href="#resources">عرض الموارد ←</a>
+          </article>
+          <div class="empty" id="emptyState">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>الموارد الدراسية</h2>
+            <p>نماذج لأقسام الملفات التي يمكنك إضافتها إلى الموقع.</p>
+          </div>
+        </div>
+        <div class="resources">
+          <a class="resource" href="resources/lectures.pdf" target="_blank">
+            <span class="file-icon">📄</span>
+            <span><h3>المحاضرات والدروس</h3><p>ملفات PDF وملخصات المواد</p></span>
+            <span class="download">فتح الملف ↗</span>
+          </a>
+          <a class="resource" href="resources/summaries.pdf" target="_blank">
+            <span class="file-icon">📝</span>
+            <span><h3>الملخصات</h3><p>مراجعة مركزة لأهم الدروس</p></span>
+            <span class="download">فتح الملف ↗</span>
+          </a>
+          <a class="resource" href="resources/exams.pdf" target="_blank">
+            <span class="file-icon">✍️</span>
+            <span><h3>الامتحانات والتمارين</h3><p>نماذج للتدرب والمراجعة</p></span>
+            <span class="download">فتح الملف ↗</span>
+          </a>
+          <a class="resource" href="resources/research.pdf" target="_blank">
+            <span class="file-icon">🎓</span>
+            <span><h3>البحوث والأعمال التطبيقية</h3><p>نماذج وتقارير جامعية</p></span>
+            <span class="download">فتح الملف ↗</span>
+          </a>
+        </div>
+        <div class="notice" style="margin-top:18px">
+          <span>💡</span>
+          <div><strong>ملاحظة مهمة</strong><p>روابط الملفات أعلاه أمثلة فقط. أضف ملفات PDF الخاصة بك داخل مجلد باسم resources، ثم استبدل أسماء الملفات في الكود بأسمائها الحقيقية.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>حول University Hub</h3>
+          <p>مبادرة تعليمية تهدف إلى جمع الموارد الجامعية وتنظيمها في مكان واحد، لتسهيل المراجعة وتبادل المعرفة بين الطلاب.</p>
+          <p style="margin-bottom:0">يمكنك تخصيص اسم الموقع وألوانه وأقسامه وإضافة روابط دروسك وملفاتك في أي وقت.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>University Hub</strong><p>مساحتك للتعلم والنجاح.</p></div>
+      <p>© <span id="year"></span> University Hub — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = [...document.querySelectorAll('.searchable')];
+    const emptyState = document.getElementById('emptyState');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const text = (card.innerText + ' ' + card.dataset.search).toLowerCase();
+        const match = text.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
